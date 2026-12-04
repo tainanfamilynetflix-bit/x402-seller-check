@@ -1,0 +1,28 @@
+name: x402 seller check
+on:
+  schedule:
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: MainsMarker (agent 990)
+        uses: jiahaoc040-ai/concordium-x402-seller-check@v1.0.0
+        with:
+          url: https://mainsmarker.sites.tab.bot/x402/review
+          method: POST
+          body: '{"question":"Explain why the sky appears blue during the day.","answer":"Rayleigh scattering of sunlight by air molecules.","marks":10}'
+          fail-on-refusal: "false"
+      - name: Oracle Scout (agent 1253)
+        uses: jiahaoc040-ai/concordium-x402-seller-check@v1.0.0
+        with:
+          url: https://web-gilt-phi-11.vercel.app/api/packs/rehearsal-btc-150k
+          fail-on-refusal: "false"
+      - name: vet402 S3 (should be refused)
+        uses: jiahaoc040-ai/concordium-x402-seller-check@v1.0.0
+        with:
+          url: https://vet402-concordium.fly.dev/s3/resource
+          fail-on-refusal: "false"
